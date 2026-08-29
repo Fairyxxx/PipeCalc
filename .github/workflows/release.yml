@@ -1,0 +1,43 @@
+name: Release
+
+# 触发：推送形如 v1.0.0 的 tag 时，在 GitHub(Windows Runner) 自动构建 Windows 可执行文件，
+# 并作为 Release 资产发布。仓库页面右侧「Releases」即可看到可直接下载的 .exe。
+#
+# 如果你本地已能联网下载 Electron，也可本地出包（见 desktop/README.md）；此工作流用于
+# 在 GitHub 上「打 tag 即发版」，无需任何本地环境。
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write   # 需要创建 Release 并上传资产
+
+jobs:
+  build-windows:
+    name: Build & Publish Windows .exe
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install desktop dependencies
+        working-directory: desktop
+        run: npm install
+
+      - name: Build Windows distributables (nsis 安装包 + portable 单文件)
+        working-directory: desktop
+        run: npm run dist -- --win nsis,portable
+
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          # 两个 .exe 都会作为下载资产出现：*-setup.exe（安装版）与 *-portable.exe（单文件免安装）
+          files: desktop/dist/*-win-*.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

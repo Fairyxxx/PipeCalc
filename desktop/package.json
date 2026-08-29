@@ -1,0 +1,49 @@
+{
+  "name": "pipeca-desktop",
+  "version": "1.0.0",
+  "description": "化工管道计算助手 PipeCalc — 桌面版（Electron 包装纯前端计算引擎）",
+  "private": true,
+  "main": "main.js",
+  "author": "PipeCalc",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.pipeca.desktop",
+    "productName": "化工管道计算助手 PipeCalc",
+    "files": [
+      "main.js",
+      "preload.js",
+      "../index.html",
+      "../css/**/*",
+      "../js/**/*"
+    ],
+    "win": {
+      "artifactName": "${productName}-${version}-win-${arch}-portable.${ext}",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "artifactName": "${productName}-${version}-win-${arch}-setup.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": ["dmg"]
+    },
+    "linux": {
+      "target": ["AppImage"]
+    }
+  }
+}

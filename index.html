@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>化工管道计算助手 PipeCalc</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">化工管道计算助手 <span class="sub">PipeCalc</span></div>
+    <nav id="tabs" class="tabs"></nav>
+  </header>
+  <main id="content" class="content"></main>
+  <footer class="footer">纯前端 · 零后端 · 数据可本地覆盖/导入更新 · 计算必出结果</footer>
+
+  <!-- 依赖顺序：工具 → 数据 → 计算模块 → 存储 → 主控 -->
+  <script src="js/utils/units.js"></script>
+  <script src="js/utils/format.js"></script>
+  <script src="js/data/materials.js"></script>
+  <script src="js/data/fluids.js"></script>
+  <script src="js/data/standards.js"></script>
+  <script src="js/data/schema.js"></script>
+  <script src="js/data/pipes.js"></script>
+  <script src="js/data/satProps.js"></script>
+  <script src="js/data/dataManager.js"></script>
+  <script src="js/calc/diameter.js"></script>
+  <script src="js/calc/reynolds.js"></script>
+  <script src="js/calc/friction.js"></script>
+  <script src="js/calc/pressureDrop.js"></script>
+  <script src="js/calc/wallThickness.js"></script>
+  <script src="js/calc/insulation.js"></script>
+  <script src="js/calc/pump.js"></script>
+  <script src="js/calc/expansion.js"></script>
+  <script src="js/calc/relief.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
